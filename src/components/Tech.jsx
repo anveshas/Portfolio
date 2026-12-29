@@ -1,59 +1,24 @@
-import React from "react";
+import { Section } from "../hoc";
+import Reveal from "./Reveal";
+import { skillGroups } from "../constants";
 
-import { styles } from "../styles";
-import { textVariant } from "../utils/motion";
-import { motion } from "framer-motion";
-import { BallCanvas } from "./canvas";
-import { SectionWrapper } from "../hoc";
-import { technologies } from "../constants";
+const Tech = () => (
+  <Section id='skills' eyebrow='Skills' title='Technical skills'>
+    <ul className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+      {skillGroups.map((group, i) => (
+        <Reveal as='li' key={group.title} delay={(i % 3) * 0.05} className='card p-5 sm:p-6'>
+          <h3 className='text-[15px] font-semibold text-white'>{group.title}</h3>
+          <ul className='mt-4 flex flex-wrap gap-2'>
+            {group.items.map((item) => (
+              <li key={item} className='chip !text-[12.5px] !text-white-100/90'>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      ))}
+    </ul>
+  </Section>
+);
 
-// const Tech = () => {
-//   return (
-//     <div className='flex flex-row flex-wrap justify-center gap-10'>
-//       {technologies.map((technology) => (
-//         <div className='w-28 h-28' key={technology.name}>
-//           <BallCanvas icon={technology.icon} />
-//         </div>
-//       ))}
-//     </div>
-//   );
-// };
-const Tech = () => {
-  return (
-    <div>
-       <motion.div variants={textVariant()}>
-        {/* <p className={`${styles.sectionSubText}`}>My technical skills are:</p> */}
-        <h2 className={`${styles.sectionHeadText}`}>My Technical Skills.</h2>
-      </motion.div>
-      <div className='flex flex-row flex-wrap justify-center gap-10'>
-        {technologies.map((technology) => (
-          <div className='w-28 h-28' key={technology.name}>
-            <BallCanvas icon={technology.icon} />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-export default SectionWrapper(Tech, "");
-
-// const Tech = () => {
-//   return (
-//     <div>
-//       <motion.div variants={textVariant()}>
-//         <p className={`${styles.sectionSubText}`}>My technical skills are:</p>
-//         <h2 className={`${styles.sectionHeadText}`}>Technologies.</h2>
-//       </motion.div>
-//       <div className='flex flex-row flex-wrap justify-center gap-10'>
-//         {technologies.map((technology) => (
-//           <div className='w-28 h-28' key={technology.name}>
-//             <BallCanvas icon={technology.icon} />
-//           </div>
-//         ))}
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default Tech;
+export default Tech;

@@ -1,103 +1,45 @@
-// // src/components/Footer.js
-// import React from "react";
-// import { FaLinkedin, FaGithub, FaTwitter } from "react-icons/fa";
-
-// const Footer = () => {
-//   return (
-//     <footer className='bg-gray-800 text-white py-8'>
-//       <div className='w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center'>
-        
-//         {/* Logo and Description */}
-//         <div className='flex flex-col items-center md:items-start mb-6 md:mb-0'>
-//           <h2 className='text-2xl font-bold mb-2'>My Portfolio</h2>
-//         </div>
-
-//         {/* Navigation Links */}
-//         <ul className='list-none flex flex-col md:flex-row gap-4 mb-6 md:mb-0'>
-//           <li>
-//             <a href="#about" className='hover:text-gray-400'>About</a>
-//           </li>
-//           <li>
-//             <a href="#projects" className='hover:text-gray-400'>Projects</a>
-//           </li>
-//           <li>
-//             <a href="#contact" className='hover:text-gray-400'>Contact</a>
-//           </li>
-//         </ul>
-
-//         {/* Social Media Links */}
-//         <div className='flex gap-4'>
-//           <a href="https://www.linkedin.com/in/anvesha-srivastava-41babb25a/" target="_blank" rel="noopener noreferrer" className='text-white hover:text-blue-500'>
-//             <FaLinkedin size={24} />
-//           </a>
-//           <a href="https://github.com/anveshas" target="_blank" rel="noopener noreferrer" className='text-white hover:text-gray-300'>
-//             <FaGithub size={24} />
-//           </a>
-//           <a href="https://x.com/Anvesha91091051/" target="_blank" rel="noopener noreferrer" className='text-white hover:text-blue-400'>
-//             <FaTwitter size={24} />
-//           </a>
-//         </div>
-//       </div>
-
-//       {/* Copyright Notice */}
-//       <div className='text-center mt-6'>
-//         <p className='text-sm'>&copy; {new Date().getFullYear()} Anvesha. All rights reserved.</p>
-//       </div>
-//     </footer>
-//   );
-// };
-
-// export default Footer;
-// src/components/Footer.js
 import React from "react";
-import { FaLinkedin, FaGithub, FaTwitter, FaEnvelope } from "react-icons/fa";
+import { FaLinkedin, FaGithub } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
+import { SiLeetcode } from "react-icons/si";
+import { HiOutlineMail } from "react-icons/hi";
+import { styles } from "../styles";
+import { profile, socials } from "../constants";
 
-const Footer = () => {
-  return (
-    <footer className='bg-gray-800 text-white py-8'>
-      <div className='w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center'>
-        
-        {/* Logo and Description */}
-        <div className='flex flex-col items-center md:items-start mb-6 md:mb-0'>
-          <h2 className='text-2xl font-bold mb-2'>My Portfolio</h2>
-        </div>
+const links = [
+  { label: "GitHub", href: socials.github, Icon: FaGithub },
+  { label: "LinkedIn", href: socials.linkedin, Icon: FaLinkedin },
+  { label: "LeetCode", href: socials.leetcode, Icon: SiLeetcode },
+  { label: "X", href: socials.x, Icon: FaXTwitter },
+  { label: "Email", href: `mailto:${profile.email}`, Icon: HiOutlineMail },
+];
 
-        {/* Navigation Links */}
-        <ul className='list-none flex flex-col md:flex-row gap-4 mb-6 md:mb-0'>
-          <li>
-            <a href="#about" className='hover:text-gray-400'>About</a>
+const Footer = () => (
+  <footer className='border-t border-line'>
+    <div className={`${styles.container} flex flex-col items-center justify-between gap-5 py-10 sm:flex-row`}>
+      <p className='text-[14px] text-muted'>
+        © {new Date().getFullYear()} {profile.name}
+      </p>
+      <ul className='flex items-center gap-1'>
+        {links.map(({ label, href, Icon }) => (
+          <li key={label}>
+            <a
+              href={href}
+              {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              aria-label={label}
+              title={label}
+              className='grid h-10 w-10 place-items-center rounded-lg text-muted transition-colors hover:bg-white/[0.05] hover:text-white'
+            >
+              <Icon size={17} aria-hidden='true' />
+            </a>
           </li>
-          <li>
-            <a href="#projects" className='hover:text-gray-400'>Projects</a>
-          </li>
-          <li>
-            <a href="#contact" className='hover:text-gray-400'>Contact</a>
-          </li>
-        </ul>
-
-        {/* Social Media Links */}
-        <div className='flex gap-4'>
-          <a href="https://www.linkedin.com/in/anvesha-srivastava-41babb25a/" target="_blank" rel="noopener noreferrer" className='text-white hover:text-blue-500'>
-            <FaLinkedin size={24} />
-          </a>
-          <a href="https://github.com/anveshas" target="_blank" rel="noopener noreferrer" className='text-white hover:text-gray-300'>
-            <FaGithub size={24} />
-          </a>
-          <a href="https://x.com/Anvesha91091051/" target="_blank" rel="noopener noreferrer" className='text-white hover:text-blue-400'>
-            <FaTwitter size={24} />
-          </a>
-          <a href="mailto:sanvesha28@gmail.com" className='text-white hover:text-red-500'>
-            <FaEnvelope size={24} />
-          </a>
-        </div>
-      </div>
-
-      {/* Copyright Notice */}
-      <div className='text-center mt-6'>
-        <p className='text-sm'>&copy; {new Date().getFullYear()} Anvesha. All rights reserved.</p>
-      </div>
-    </footer>
-  );
-};
+        ))}
+      </ul>
+      <a href='#top' className='text-[14px] text-muted transition-colors hover:text-white'>
+        Back to top ↑
+      </a>
+    </div>
+  </footer>
+);
 
 export default Footer;

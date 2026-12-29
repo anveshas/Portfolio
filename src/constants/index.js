@@ -1,839 +1,271 @@
-// // import {
-// //   mobile,
-// //   backend,
-// //   creator,
-// //   web,
-// //   javascript,
-// //   typescript,
-// //   html,
-// //   css,
-// //   reactjs,
-// //   redux,
-// //   tailwind,
-// //   nodejs,
-// //   mongodb,
-// //   git,
-// //   figma,
-// //   docker,
-// //   meta,
-// //   starbucks,
-// //   tesla,
-// //   shopify,
-// //   carrent,
-// //   jobit,
-// //   tripguide,
-// //   threejs,
-// //   // event,
-// //   // C++,
-// //   // event,
-// // } from "../assets";
+import jiitLogo from "../assets/education/jiit.png";
+import ddpsLogo from "../assets/education/ddps.png";
+import bpsLogo from "../assets/education/bps.png";
 
-// // export const navLinks = [
-// //   {
-// //     id: "about",
-// //     title: "About",
-// //   },
-// //   {
-// //     id: "work",
-// //     title: "Work",
-// //   },
-// //   {
-// //     id: "contact",
-// //     title: "Contact",
-// //   },
-// // ];
+// All portfolio content lives here so it can be updated without touching layout code.
+// Text wrapped in **double asterisks** is rendered as emphasis (see components/RichText.jsx).
 
-// // const services = [
-// //   // {
-// //   //   title: "Web Developer",
-// //   //   icon: web,
-// //   // },
-// //   // // {
-// //   // //   title: "React Native Developer",
-// //   // //   icon: mobile,
-// //   // // },
-// //   // {
-// //   //   title: "Frontend Developer",
-// //   //   icon: backend,
-// //   // },
-// //   // {
-// //   //   title: "Problem Solver",
-// //   //   icon: creator,
-// //   // },
-// // ];
+export const profile = {
+  name: "Anvesha Srivastava",
+  shortName: "Anvesha",
+  role: "Software Engineer",
+  company: "Agoda",
+  location: "Gurugram, Haryana",
+  email: "sanvesha28@gmail.com",
+  phone: "+91-9509699033",
+  website: "https://anveshas.vercel.app/",
+  resume:
+    "https://drive.google.com/file/d/1nD6UP3js2YaDXSPkcOHLGQV_OHQDJrKh/view",
+  intro:
+    "Software engineer at Agoda, building backend and full-stack systems and working with agentic AI, RAG and generative AI. Previously a Software Engineering Intern at Microsoft.",
+};
 
-// // const experiences = [
-// //   {
-// //     title: "Social Media and Content Head",
-// //     company_name: "Parola: Literary Hub of JIIT",
-// //     icon: starbucks,
-// //     iconBg: "#383E56",
-// //     date: "June 2024 - Present",
-// //     points: [
-// //       "Authored multiple content pieces for the official page of Parola, increasing engagement.",
-// //       "Will be organizing Joust'24, the largest fest at our college, coordinating multiple events and activities.",
-// //     ],
-// //   },
-// //   {
-// //     title: "Marketing Volunteer",
-// //     company_name: "IEEE SB JIIT",
-// //     icon: starbucks,
-// //     iconBg: "#383E56",
-// //     date: "June 2024 - Present",
-// //     points: [
-// //       "Organized activities in Xenith’24, the flagship event of IEEE, with 1000+ students, and actively contributed to designing the Xenith website.",
-// //       "Mentored 200+ students during TechBlocks 9.1, a comprehensive five-day workshop, teaching web development.",
-// //     ],
-// //   },
-// // ];
-
-// // const technologies = [
-// //   {
-// //     name: "HTML 5",
-// //     icon: html,
-// //   },
-// //   {
-// //     name: "CSS 3",
-// //     icon: css,
-// //   },
-// //   {
-// //     name: "JavaScript",
-// //     icon: javascript,
-// //   },
-// //   {
-// //     name: "TypeScript",
-// //     icon: typescript,
-// //   },
-// //   {
-// //     name: "React JS",
-// //     icon: reactjs,
-// //   },
-// //   {
-// //     name: "Tailwind CSS",
-// //     icon: tailwind,
-// //   },
-// //   {
-// //     name: "Node JS",
-// //     icon: nodejs,
-// //   },
-// //   {
-// //     name: "MongoDB",
-// //     icon: mongodb,
-// //   },
-// //   {
-// //     name: "Three JS",
-// //     icon: threejs,
-// //   },
-// //   {
-// //     name: "git",
-// //     icon: git,
-// //   },
-// //   {
-// //     name: "C++",
-// //     icon: docker,
-// //   },
-// // ];
-
-// // const education = [
-// //   {
-// //     title: "BTech, Computer Science",
-// //     company_name: "Jaypee Institute of Information Technology",
-// //     icon: starbucks,
-// //     iconBg: "#383E56",
-// //     date: "September 2022 - May 2026",
-// //     points: [
-// //       "CourseWorks: Data Structures and Algorithms, Operating Systems, Database Management Systems",
-// //       "Societies: Parola: Literary Hub of JIIT and IEEE SB JIIT",
-// //       "Authored content for Parola, organizing Joust'24 and in IEEE, organized activities in Xenith’24, contributed to the Xenith website, and mentored students during TechBlocks 9.1.",
-// //     ],
-// //   },
-// //   {
-// //     title: "Class XII & Class X, CBSE",
-// //     company_name: "Disha Delphi Public School",
-// //     icon: tesla,
-// //     iconBg: "#383E56",
-// //     date: "April 2018 - March 2022",
-// //     points: [
-// //       "Class X - 91%",
-// //       "Class XII - 90%",
-// //       "I have participated in multiple competitions, excelling in sports such as Badminton and Swimming, as well as in debates. ",
-// //     ],
-// //   },
-// // ];
-
-// // const testimonials = [
-// //   {
-// //     testimonial:
-// //       "I have never seen a person this hardworking and deciplined.",
-// //     name: "Vanshika Gupta",
-// //     designation: "Room Mate",
-// //     company: "Anvesha",
-// //     image: "https://randomuser.me/api/portraits/women/4.jpg",
-// //   },
-// // ];
-
-// // const projects = [
-// //   {
-// //     name: "RealEstate",
-// //     description:
-// //       "Web-based platform about renting, buying, or selling your property to another person without the involvement of a third party. It includes a chat functionality to ensure proper communication between the seller or renter and the buyer.",
-// //     tags: [
-// //       {
-// //         name: "MERN",
-// //         color: "blue-text-gradient",
-// //       },
-// //       {
-// //         name: " Socket.io",
-// //         color: "green-text-gradient",
-// //       },
-// //       {
-// //         name: "Axios",
-// //         color: "pink-text-gradient",
-// //       },
-// //     ],
-// //     image: carrent,
-// //     source_code_link: "https://github.com/anveshas/estateapp",
-// //   },
-// //   {
-// //     name: "Stock Market Prediction",
-// //     description:
-// //       "Machine Learning model that aims to predict stock prices using historical data and machine learning techniques. It involves fetching historical stock data, preprocessing it, training a LSTM model, making predictions, and visualizing the results.",
-// //     tags: [
-// //       {
-// //         name: "Python",
-// //         color: "blue-text-gradient",
-// //       },
-// //       {
-// //         name: "Streamlit",
-// //         color: "green-text-gradient",
-// //       },
-// //       {
-// //         name: "Keras",
-// //         color: "pink-text-gradient",
-// //       },
-// //     ],
-// //     image: jobit,
-// //     source_code_link: "https://github.com/anveshas/StockMarketPrediction",
-// //   },
-// //   {
-// //     name: "TrustMed: Where Trust Meets Medication",
-// //     description:
-// //       "Initiated a project to authenticate prescriptions for online medicine purchases, thereby reducing the distribution of illicit and potent medications in the online marketplace.",
-// //     tags: [
-// //       {
-// //         name: "JavaScript",
-// //         color: "blue-text-gradient",
-// //       },
-// //       {
-// //         name: "MySQL",
-// //         color: "green-text-gradient",
-// //       },
-// //       {
-// //         name: "CSS",
-// //         color: "pink-text-gradient",
-// //       },
-// //     ],
-// //     image: tripguide,
-// //     source_code_link: "https://github.com/anveshas/TrustMed",
-// //   },
-// //   {
-// //     name: "Event-Dazzle",
-// //     description:
-// //       "Web application that provides information about all the events happening nearby and allows users to book tickets for these events. Whether it's a concert, movie premiere, seminar, or webinar, Event Dazzle has got you covered.",
-// //     tags: [
-// //       {
-// //         name: "Next.js",
-// //         color: "blue-text-gradient",
-// //       },
-// //       {
-// //         name: "TypeScript",
-// //         color: "green-text-gradient",
-// //       },
-// //       {
-// //         name: "MongoDB",
-// //         color: "pink-text-gradient",
-// //       },
-// //     ],
-// //     image: tripguide,
-// //     source_code_link: "https://github.com/anveshas/Event-Dazzle",
-// //   },
-// //   {
-// //     name: "Tradable",
-// //     description:
-// //       "It is an interactive advisory and analytical software for stocks. It is capable of fetching data about the financials of a company and analyzing live data to indicate high frequency trades.",
-// //     tags: [
-// //       {
-// //         name: "C++",
-// //         color: "blue-text-gradient",
-// //       },
-// //       {
-// //         name: "Algorithms",
-// //         color: "green-text-gradient",
-// //       },
-// //     ],
-// //     image: tripguide,
-// //     source_code_link: "https://github.com/anveshas/Tradable",
-// //   },
-// // ];
-
-// // export { services, technologies, education, experiences, testimonials, projects };
-
-// import {
-//   mobile,
-//   backend,
-//   creator,
-//   web,
-//   javascript,
-//   typescript,
-//   html,
-//   css,
-//   reactjs,
-//   redux,
-//   tailwind,
-//   nodejs,
-//   mongodb,
-//   git,
-//   figma,
-//   docker,
-//   meta,
-//   starbucks,
-//   tesla,
-//   shopify,
-//   carrent,
-//   jobit,
-//   tripguide,
-//   threejs,
-//   // event,
-//   // C++,
-//   // event,
-// } from "../assets";
-
-// export const navLinks = [
-//   {
-//     id: "about",
-//     title: "About",
-//   },
-//   {
-//     id: "projects",
-//     title: "Projects",
-//   },
-//   {
-//     id: "contact",
-//     title: "Contact",
-//   },
-// ];
-
-// const services = [
-//   // {
-//   //   title: "Web Developer",
-//   //   icon: web,
-//   // },
-//   // {
-//   //   title: "React Native Developer",
-//   //   icon: mobile,
-//   // },
-//   // {
-//   //   title: "Frontend Developer",
-//   //   icon: backend,
-//   // },
-//   // {
-//   //   title: "Problem Solver",
-//   //   icon: creator,
-//   // },
-// ];
-
-// const experiences = [
-//   {
-//     title: "Social Media and Content Head",
-//     company_name: "Parola: Literary Hub of JIIT",
-//     icon: starbucks,
-//     iconBg: "#383E56",
-//     date: "June 2024 - Present",
-//     points: [
-//       "Authored multiple content pieces for the official page of Parola, increasing engagement.",
-//       "Will be organizing Joust'24, the largest fest at our college, coordinating multiple events and activities.",
-//     ],
-//   },
-//   {
-//     title: "Marketing Volunteer",
-//     company_name: "IEEE SB JIIT",
-//     icon: starbucks,
-//     iconBg: "#383E56",
-//     date: "June 2024 - Present",
-//     points: [
-//       "Organized activities in Xenith’24, the flagship event of IEEE, with 1000+ students, and actively contributed to designing the Xenith website.",
-//       "Mentored 200+ students during TechBlocks 9.1, a comprehensive five-day workshop, teaching web development.",
-//     ],
-//   },
-// ];
-
-// const technologies = [
-//   {
-//     name: "HTML 5",
-//     icon: html,
-//   },
-//   {
-//     name: "CSS 3",
-//     icon: css,
-//   },
-//   {
-//     name: "JavaScript",
-//     icon: javascript,
-//   },
-//   {
-//     name: "TypeScript",
-//     icon: typescript,
-//   },
-//   {
-//     name: "React JS",
-//     icon: reactjs,
-//   },
-//   {
-//     name: "Tailwind CSS",
-//     icon: tailwind,
-//   },
-//   {
-//     name: "Node JS",
-//     icon: nodejs,
-//   },
-//   {
-//     name: "MongoDB",
-//     icon: mongodb,
-//   },
-//   {
-//     name: "Three JS",
-//     icon: threejs,
-//   },
-//   {
-//     name: "git",
-//     icon: git,
-//   },
-//   {
-//     name: "C++",
-//     icon: docker,
-//   },
-// ];
-
-// const education = [
-//   {
-//     title: "BTech, Computer Science",
-//     company_name: "Jaypee Institute of Information Technology",
-//     icon: starbucks,
-//     iconBg: "#383E56",
-//     date: "September 2022 - May 2026",
-//     points: [
-//       "CourseWorks: Data Structures and Algorithms, Operating Systems, Database Management Systems",
-//       "Societies: Parola: Literary Hub of JIIT and IEEE SB JIIT",
-//       "Authored content for Parola, organizing Joust'24 and in IEEE, organized activities in Xenith’24, contributed to the Xenith website, and mentored students during TechBlocks 9.1.",
-//     ],
-//   },
-//   {
-//     title: "Class XII & Class X, CBSE",
-//     company_name: "Disha Delphi Public School",
-//     icon: tesla,
-//     iconBg: "#383E56",
-//     date: "April 2018 - March 2022",
-//     points: [
-//       "Class X - 91%",
-//       "Class XII - 90%",
-//       "I have participated in multiple competitions, excelling in sports such as Badminton and Swimming, as well as in debates. ",
-//     ],
-//   },
-// ];
-
-// const testimonials = [
-//   {
-//     testimonial:
-//       "I have never seen a person this hardworking and deciplined.",
-//     name: "Vanshika Gupta",
-//     designation: "Room Mate",
-//     company: "Anvesha",
-//     image: "https://randomuser.me/api/portraits/women/4.jpg",
-//   },
-// ];
-
-// const projects = [
-//   {
-//     name: "RealEstate",
-//     description:
-//       "Web-based platform about renting, buying, or selling your property to another person without the involvement of a third party. It includes a chat functionality to ensure proper communication between the seller or renter and the buyer.",
-//     tags: [
-//       {
-//         name: "MERN",
-//         color: "blue-text-gradient",
-//       },
-//       {
-//         name: " Socket.io",
-//         color: "green-text-gradient",
-//       },
-//       {
-//         name: "Axios",
-//         color: "pink-text-gradient",
-//       },
-//     ],
-//     image: carrent,
-//     source_code_link: "https://github.com/anveshas/estateapp",
-//   },
-//   {
-//     name: "Stock Market Prediction",
-//     description:
-//       "Machine Learning model that aims to predict stock prices using historical data and machine learning techniques. It involves fetching historical stock data, preprocessing it, training a LSTM model, making predictions, and visualizing the results.",
-//     tags: [
-//       {
-//         name: "Python",
-//         color: "blue-text-gradient",
-//       },
-//       {
-//         name: "Streamlit",
-//         color: "green-text-gradient",
-//       },
-//       {
-//         name: "Keras",
-//         color: "pink-text-gradient",
-//       },
-//     ],
-//     image: jobit,
-//     source_code_link: "https://github.com/anveshas/StockMarketPrediction",
-//   },
-//   {
-//     name: "TrustMed: Where Trust Meets Medication",
-//     description:
-//       "Initiated a project to authenticate prescriptions for online medicine purchases, thereby reducing the distribution of illicit and potent medications in the online marketplace.",
-//     tags: [
-//       {
-//         name: "JavaScript",
-//         color: "blue-text-gradient",
-//       },
-//       {
-//         name: "MySQL",
-//         color: "green-text-gradient",
-//       },
-//       {
-//         name: "CSS",
-//         color: "pink-text-gradient",
-//       },
-//     ],
-//     image: tripguide,
-//     source_code_link: "https://github.com/anveshas/TrustMed",
-//   },
-//   {
-//     name: "Event-Dazzle",
-//     description:
-//       "Web application that provides information about all the events happening nearby and allows users to book tickets for these events. Whether it's a concert, movie premiere, seminar, or webinar, Event Dazzle has got you covered.",
-//     tags: [
-//       {
-//         name: "Next.js",
-//         color: "blue-text-gradient",
-//       },
-//       {
-//         name: "TypeScript",
-//         color: "green-text-gradient",
-//       },
-//       {
-//         name: "MongoDB",
-//         color: "pink-text-gradient",
-//       },
-//     ],
-//     image: backend,
-//     source_code_link: "https://github.com/anveshas/Event-Dazzle",
-//   },
-//   {
-//     name: "Tradable",
-//     description:
-//       "It is an interactive advisory and analytical software for stocks. It is capable of fetching data about the financials of a company and analyzing live data to indicate high frequency trades.",
-//     tags: [
-//       {
-//         name: "C++",
-//         color: "blue-text-gradient",
-//       },
-//       {
-//         name: "Algorithms",
-//         color: "green-text-gradient",
-//       },
-//     ],
-//     image: web,
-//     source_code_link: "https://github.com/anveshas/Tradable",
-//   },
-// ];
-
-// export { services, technologies, education, experiences, testimonials, projects };
-
-
-import {
-  mobile,
-  backend,
-  creator,
-  web,
-  javascript,
-  typescript,
-  html,
-  css,
-  reactjs,
-  redux,
-  tailwind,
-  nodejs,
-  mongodb,
-  git,
-  figma,
-  docker,
-  meta,
-  starbucks,
-  tesla,
-  shopify,
-  carrent,
-  jobit,
-  tripguide,
-  threejs,
-  // event,
-  // C++,
-  // event,
-} from "../assets";
+export const socials = {
+  github: "https://github.com/anveshas",
+  linkedin: "https://www.linkedin.com/in/anvesha-srivastava-41babb25a/",
+  leetcode: "https://leetcode.com/diya9/",
+  codechef: "https://www.codechef.com/users/sanvesha28",
+  codeforces: "https://codeforces.com/profile/sanvesha28",
+  x: "https://x.com/Anvesha91091051",
+};
 
 export const navLinks = [
-  {
-    id: "about",
-    title: "About",
-  },
-  {
-    id: "projects",
-    title: "Projects",
-  },
-  {
-    id: "contact",
-    title: "Contact",
-  },
+  { id: "about", title: "About" },
+  { id: "projects", title: "Projects" },
+  { id: "experience", title: "Experience" },
+  { id: "skills", title: "Skills" },
+  { id: "education", title: "Education" },
+  { id: "contact", title: "Contact" },
 ];
 
-const services = [
-  // {
-  //   title: "Web Developer",
-  //   icon: web,
-  // },
+export const glance = [
+  { label: "Currently", value: "Software Engineer, Agoda", sub: "Gurugram · Jan 2026 – Present" },
+  { label: "Previously", value: "Software Engineering Intern, Microsoft", sub: "Hyderabad · May 2025 – Jul 2025" },
+  { label: "Education", value: "B.Tech CSE, JIIT Noida", sub: "2022 – 2026" }
 ];
 
-const experiences = [
-  {
-    title: "Social Media and Content Head",
-    company_name: "Parola: Literary Hub of JIIT",
-    icon: starbucks,
-    iconBg: "#383E56",
-    date: "June 2024 - Present",
-    points: [
-      "Authored multiple content pieces for the official page of Parola, increasing engagement.",
-      "Will be organizing Joust'24, the largest fest at our college, coordinating multiple events and activities.",
-    ],
-  },
-  {
-    title: "Marketing Volunteer",
-    company_name: "IEEE SB JIIT",
-    icon: starbucks,
-    iconBg: "#383E56",
-    date: "June 2024 - Present",
-    points: [
-      "Organized activities in Xenith’24, the flagship event of IEEE, with 1000+ students, and actively contributed to designing the Xenith website.",
-      "Mentored 200+ students during TechBlocks 9.1, a comprehensive five-day workshop, teaching web development.",
-    ],
-  },
-];
+export const about =
+  "I work across backend and full-stack engineering, and on applications built with agentic AI, retrieval-augmented generation (RAG) and generative AI. Outside work, I enjoy problem-solving and building personal projects across backend services, machine learning and distributed systems, and have solved 800+ coding problems.";
 
-const technologies = [
+// Kept deliberately general: no internal projects, business logic or metrics.
+export const experiences = [
   {
-    name: "HTML 5",
-    icon: html,
-  },
-  {
-    name: "CSS 3",
-    icon: css,
-  },
-  {
-    name: "JavaScript",
-    icon: javascript,
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
-  },
-  {
-    name: "React JS",
-    icon: reactjs,
-  },
-  {
-    name: "Tailwind CSS",
-    icon: tailwind,
-  },
-  {
-    name: "Node JS",
-    icon: nodejs,
-  },
-  {
-    name: "MongoDB",
-    icon: mongodb,
-  },
-  {
-    name: "Three JS",
-    icon: threejs,
-  },
-  {
-    name: "git",
-    icon: git,
-  },
-  {
-    name: "C++",
-    icon: docker,
-  },
-];
-
-const education = [
-  {
-    title: "BTech, Computer Science",
-    company_name: "Jaypee Institute of Information Technology",
-    icon: starbucks,
-    iconBg: "#383E56",
-    date: "September 2022 - May 2026",
-    points: [
-      "CourseWorks: Data Structures and Algorithms, Operating Systems, Database Management Systems",
-      "Societies: Parola: Literary Hub of JIIT and IEEE SB JIIT",
-      "Authored content for Parola, organizing Joust'24 and in IEEE, organized activities in Xenith’24, contributed to the Xenith website, and mentored students during TechBlocks 9.1.",
-    ],
-  },
-  {
-    title: "Class IX to Class XII, CBSE",
-    company_name: "Disha Delphi Public School",
-    icon: tesla,
-    iconBg: "#383E56",
-    date: "April 2018 - March 2022",
-    points: [
-      "Class X - 91%",
-      "Class XII - 90%",
-      "I have participated in multiple competitions, excelling in sports such as Badminton and Swimming, as well as in debates. ",
-    ],
-  },
-  {
-    title: "Class I to Class VIII, CBSE",
-    company_name: "Bansal Public School",
-    icon: shopify,
-    iconBg: "#383E56",
-    date: "April 2010 - March 2018",
-    points: [
-      "I have participated in multiple competitions, excelling in sports such as Badminton and Swimming, as well as in debates. ",
-      "I have been part of the prestigious NCC and have been certified with an 'A' certificate.",
-    ],
-  },
-];
-
-const testimonials = [
-  {
-    testimonial:
-      "I have never seen a person this hardworking and deciplined.",
-    name: "Vanshika Gupta",
-    designation: "Room Mate",
-    company: "Anvesha",
-    image: "https://randomuser.me/api/portraits/women/4.jpg",
-  },
-];
-
-const projects = [
-  {
-    name: "RealEstate",
-    description:
-      "Web-based platform about renting, buying, or selling your property to another person without the involvement of a third party. It includes a chat functionality to ensure proper communication between the seller or renter and the buyer.",
-    tags: [
+    company: "Agoda",
+    monogram: "A",
+    location: "Gurugram, Haryana",
+    period: "Jan 2026 – Present",
+    roles: [
       {
-        name: "MERN",
-        color: "blue-text-gradient",
+        title: "Software Engineer",
+        period: "Jul 2026 – Present",
+        tech: ["Java", "Scala", "Docker", "React.js", "TypeScript"],
+        points: ["Backend and full-stack engineering, building and improving software systems.", "Work with agentic AI, RAG and generative AI."],
       },
       {
-        name: " Socket.io",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Axios",
-        color: "pink-text-gradient",
+        title: "Software Engineering Intern",
+        period: "Jan 2026 – Jun 2026",
+        tech: ["Scala"],
+        points: ["Backend development in Scala, with a focus on software testing."],
       },
     ],
-    image: carrent,
-    source_code_link: "https://github.com/anveshas/estateapp",
   },
+  {
+    company: "Microsoft",
+    monogram: "M",
+    location: "Hyderabad, Telangana",
+    period: "May 2025 – Jul 2025",
+    roles: [
+      {
+        title: "Software Engineering Intern",
+        period: "May 2025 – Jul 2025",
+        tech: ["Python", "C#", ".NET Web APIs", "Azure Functions", "LLMs"],
+        points: ["Backend development on Microsoft Azure, including AI/LLM-based applications."],
+      },
+    ],
+  },
+];
+
+export const projects = [
+  {
+    name: "Portage",
+    tagline: "Multi-city travel planning engine",
+    summary:
+      "Builds itineraries that fit a group's budget, validates every leg of the trip and explains the plan with Amazon Bedrock Nova.",
+    status: { kind: "live", label: "Live demo" },
+    flow: [
+      { name: "Web UI / API", detail: "Trip request" },
+      { name: "Django", detail: "API · PostgreSQL" },
+      { name: "Go planner", detail: "Itinerary · cost" },
+      { name: "Amazon Bedrock", detail: "Nova explanation" },
+    ],
+    flowNote: "Amadeus API supplies flight quotes to the Go planner",
+    features: [
+      "Budget-aware itinerary optimization",
+      "Travel-time and connection validation",
+      "Hotel-date and cost validation",
+      "AI-powered explanations, with a template fallback",
+    ],
+    tech: ["Go", "Python", "Django", "PostgreSQL", "Docker Compose", "Amadeus API", "Amazon Bedrock", "AWS"],
+    links: {
+      github: "https://github.com/anveshas/Portage-Trip-Planner",
+      demo: "https://portage-trip-planner.onrender.com/",
+    },
+    note: "Prototype: sample fares and Amadeus test data, not live bookings.",
+  },
+  {
+    name: "Event Dazzle",
+    tagline: "Event discovery and ticket booking",
+    summary:
+      "Shows concerts, movie premieres, seminars and webinars happening nearby, and lets users book tickets with Stripe payments.",
+    status: { kind: "live", label: "Live demo" },
+    features: [
+      "Location-based search for nearby events",
+      "Event listings across concerts, premieres, seminars and webinars",
+      "Secure sign-up and login with Clerk",
+      "Ticket booking through a Stripe payment gateway",
+    ],
+    tech: ["Next.js", "TypeScript", "MongoDB", "Clerk", "Stripe"],
+    links: {
+      github: "https://github.com/anveshas/Event-Dazzle",
+      demo: "https://event-finder-dusky.vercel.app/",
+    },
+  },
+  {
+    name: "EstateApp",
+    tagline: "Full-stack property marketplace",
+    summary:
+      "MERN marketplace for renting, buying and selling property, extended with event-driven matching of new listings to saved searches.",
+    status: { kind: "local", label: "Tested locally · not publicly hosted" },
+    flow: [
+      { name: "React client", detail: "Search · chat" },
+      { name: "Express API", detail: "Prisma · Redis" },
+      { name: "MongoDB", detail: "Transactional outbox" },
+      { name: "Kafka", detail: "Listing events" },
+      { name: "Spring Boot", detail: "Matching service" },
+    ],
+    flowNote: "A separate Socket.io server handles real-time chat",
+    features: [
+      "Advanced search with filters, pagination and Redis caching",
+      "JWT auth, image uploads and isolated Socket.io chat rooms",
+      "Transactional outbox to Kafka, consumed by a Spring Boot matcher",
+      "Kubernetes with NetworkPolicies and encrypted backups, on a local cluster",
+    ],
+    tech: ["React", "Node.js", "Express", "MongoDB", "Prisma", "Redis", "Kafka", "Spring Boot", "Socket.io", "JWT", "Docker", "Kubernetes"],
+    links: { github: "https://github.com/anveshas/estateapp" },
+  },
+  {
+    name: "Sakhi",
+    tagline: "Speech emotion detection for personal safety",
+    summary:
+      "Records audio in the browser, classifies the speaker's emotion and raises a location-tagged alert when it detects distress.",
+    status: { kind: "code", label: "Source on GitHub" },
+    features: [
+      "MFCC, Chroma and Mel-spectrogram features with Librosa",
+      "Random Forest classifier trained on RAVDESS",
+      "Browser-based recording served by FastAPI",
+      "Geolocation-based distress alerts",
+    ],
+    tech: ["Python", "Librosa", "scikit-learn", "FastAPI", "JavaScript"],
+    links: { github: "https://github.com/anveshas/Sakhi" },
+  },
+  {
+    name: "Startify",
+    tagline: "Pitch platform for founders and investors",
+    summary:
+      "Lets startup founders upload pitches and investors explore, save and discuss them, with an analytics view of investment trends.",
+    status: { kind: "live", label: "Live demo" },
+    features: [
+      "Founders upload pitch videos and details",
+      "Investors browse, save and like pitches",
+      "In-app messaging between founders and investors",
+      "Role-based sign-up with Appwrite backend",
+    ],
+    tech: ["React", "TypeScript", "Appwrite"],
+    links: {
+      github: "https://github.com/anveshas/Startify",
+      demo: "https://anveshas.github.io/Startify/",
+    },
+  },
+];
+
+export const otherProjects = [
   {
     name: "Stock Market Prediction",
-    description:
-      "Machine Learning model that aims to predict stock prices using historical data and machine learning techniques. It involves fetching historical stock data, preprocessing it, training a LSTM model, making predictions, and visualizing the results.",
-    tags: [
-      {
-        name: "Python",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Streamlit",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Keras",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: jobit,
-    source_code_link: "https://github.com/anveshas/StockMarketPrediction",
-  },
-  {
-    name: "TrustMed: Where Trust Meets Medication",
-    description:
-      "Initiated a project to authenticate prescriptions for online medicine purchases, thereby reducing the distribution of illicit and potent medications in the online marketplace.",
-    tags: [
-      {
-        name: "JavaScript",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "MySQL",
-        color: "green-text-gradient",
-      },
-      {
-        name: "CSS",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: tripguide,
-    source_code_link: "https://github.com/anveshas/TrustMed",
-  },
-  {
-    name: "Event-Dazzle",
-    description:
-      "Web application that provides information about all the events happening nearby and allows users to book tickets for these events. Whether it's a concert, movie premiere, seminar, or webinar, Event Dazzle has got you covered.",
-    tags: [
-      {
-        name: "Next.js",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "TypeScript",
-        color: "green-text-gradient",
-      },
-      {
-        name: "MongoDB",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: backend,
-    source_code_link: "https://github.com/anveshas/Event-Dazzle",
+    description: "LSTM model that predicts stock prices from historical data, with visualized results.",
+    tech: ["Python", "Keras", "Streamlit"],
+    github: "https://github.com/anveshas/StockMarketPrediction",
   },
   {
     name: "Tradable",
-    description:
-      "It is an interactive advisory and analytical software for stocks. It is capable of fetching data about the financials of a company and analyzing live data to indicate high frequency trades.",
-    tags: [
-      {
-        name: "C++",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Algorithms",
-        color: "green-text-gradient",
-      },
-    ],
-    image: web,
-    source_code_link: "https://github.com/anveshas/Tradable",
+    description: "Advisory and analytics tool that analyses company financials and live stock data.",
+    tech: ["C++", "Algorithms"],
+    github: "https://github.com/anveshas/Tradable",
+  },
+  {
+    name: "TrustMed",
+    description: "Authenticates medical prescriptions before medicines are bought online, using a database of 150+ prescriptions.",
+    tech: ["JavaScript", "PHP", "MySQL"],
+    github: "https://github.com/anveshas/TrustMed",
   },
 ];
 
-export { services, technologies, education, experiences, testimonials, projects };
+export const skillGroups = [
+  { title: "Languages", items: ["Java", "Python", "C++", "Go", "C#", "JavaScript", "TypeScript", "Scala"] },
+  { title: "Backend", items: ["Node.js", "Express.js", "Django", "FastAPI", ".NET Web APIs", "REST APIs"] },
+  { title: "Frontend", items: ["React.js", "Next.js"] },
+  {
+    title: "Cloud & Tools",
+    items: ["Microsoft Azure", "Azure Functions", "Docker", "Docker Compose", "Git", "GitHub Actions", "Kafka", "Grafana"],
+  },
+  { title: "Databases", items: ["MongoDB", "PostgreSQL", "MySQL"] },
+  {
+    title: "Concepts",
+    items: ["Data Structures and Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks", "System Design"],
+  },
+];
+
+export const achievements = [
+  {
+    metric: "800+",
+    title: "Coding problems solved",
+    links: [
+      { label: "LeetCode", href: socials.leetcode },
+      { label: "CodeChef", href: socials.codechef },
+      { label: "Codeforces", href: socials.codeforces },
+    ],
+  },
+  { metric: "Top 8%", title: "LeetCode Biweekly Contest 131" },
+  {
+    metric: "Specialist",
+    title: "First Year's Specialist, Hackstreet Hackathon",
+    description: "IEEE Student Branch JIIT · educational web solution · 300+ teams",
+  },
+];
+
+export const community = [
+  "Mentored 200+ students in web development at TechBlocks 9.1, IEEE Student Branch JIIT",
+  "Social Media and Content Head, Parola (JIIT's literary hub)",
+];
+
+export const education = [
+  {
+    degree: "B.Tech, Computer Science and Engineering",
+    institution: "Jaypee Institute of Information Technology (JIIT), Noida",
+    period: "2022 – 2026",
+    score: "CGPA 7.1",
+    logo: jiitLogo,
+  },
+  {
+    degree: "Class IX – XII, CBSE",
+    institution: "Disha Delphi Public School, Kota",
+    period: "2018 – 2022",
+    score: "XII: 90% · X: 91%",
+    logo: ddpsLogo,
+  },
+  {
+    degree: "Class I – VIII, CBSE",
+    institution: "Bansal Public School, Kota",
+    period: "2010 – 2018",
+    logo: bpsLogo,
+  },
+];

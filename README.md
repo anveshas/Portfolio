@@ -1,49 +1,55 @@
-# Portfolio Website
+# Anvesha Srivastava · Portfolio
 
-Welcome to my personal portfolio website! This site is designed to showcase my skills, projects, and experiences. It is built using React and Vite, offering a modern and responsive design.
+Personal portfolio of Anvesha Srivastava, Software Engineer at Agoda. Live at [anveshas.vercel.app](https://anveshas.vercel.app/).
 
-## Features
+Single-page site with sections for experience, featured projects (with architecture diagrams), skills, achievements, education and contact.
 
-- **Introduction Section**: Learn more about me, my background, and my goals.
-- **Projects Section**: View a collection of my projects with descriptions, images, and links to source code.
-- **Resume Download**: Download my resume directly from the site.
-- **Responsive Design**: Optimized for both desktop and mobile devices.
+## Tech stack
 
-## Technologies Used
+- **React 18** + **Vite 4**
+- **Tailwind CSS 3** for styling
+- **Framer Motion** for subtle scroll reveals (disabled automatically when the visitor prefers reduced motion)
+- **EmailJS** for the contact form (optional; falls back to the visitor's mail app)
 
-- **React**: A JavaScript library for building user interfaces.
-- **Vite**: A fast build tool and development server.
-- **Tailwind CSS**: A utility-first CSS framework for styling.
-- **Framer Motion**: A library for animations in React.
+## Getting started
 
-## Configuration
+```bash
+git clone https://github.com/anveshas/Portfolio.git
+cd Portfolio
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # production build in dist/
+npm run preview    # serve the production build locally
+```
 
-### Environment Variables
+## Editing content
 
-This project uses environment variables for configuration. Create a `.env` file in the root of the project with the following content:
+All text (profile, experience, projects, skills, achievements, education and links) lives in
+[`src/constants/index.js`](src/constants/index.js). Wrap words in `**double asterisks**` to emphasise them.
 
-  REACT_APP_EMAILJS_SERVICE_ID=your_emailjs_service_id
-  REACT_APP_EMAILJS_TEMPLATE_ID=your_emailjs_template_id
-  REACT_APP_EMAILJS_USER_ID=your_emailjs_user_id
+## Contact form (optional)
 
-## Getting Started
+Create a `.env` file in the project root (see `.env.example`):
 
-To get a local copy of this project up and running, follow these steps:
+```bash
+VITE_APP_EMAILJS_SERVICE_ID=your_service_id
+VITE_APP_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_APP_EMAILJS_PUBLIC_KEY=your_public_key
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/anveshas/Portfolio.git
-2. **Navigate to the project directory:**
-   ```bash
-   cd Portfolio
-3. **Install dependencies:**
-    ```bash
-   npm install
-4. **Run the development server:**
-    ```bash
-    npm run dev
-5. Open your browser and visit
-   ```bash
-   http://localhost:3000
+Set the same variables in your hosting provider (e.g. Vercel project settings). Without them, submitting the form opens
+the visitor's email app with the message pre-filled.
 
+## Project structure
 
+```
+src/
+  App.jsx               page layout
+  constants/index.js    all portfolio content
+  components/           one component per section, plus Reveal (animation) and RichText (emphasis)
+  hoc/SectionWrapper    shared section layout
+public/                 favicon, robots.txt, sitemap.xml
+```
+
+The original 3D template components (`src/components/canvas/`, `Loader.jsx`, `Feedbacks.jsx`) and their models in
+`public/desktop_pc` and `public/planet` are kept in the repository but are no longer rendered.

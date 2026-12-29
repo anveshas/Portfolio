@@ -1,31 +1,32 @@
-import { BrowserRouter } from "react-router-dom";
-
-import { About, Contact, Experience, Feedbacks, Hero, Navbar, Tech, Works, StarsCanvas, Footer } from "./components";
-import Education from "./components/Education";
+import { MotionConfig } from "framer-motion";
+import { About, Achievements, Contact, Education, Experience, Footer, Hero, Navbar, Tech, Works } from "./components";
+import { StarBackground, useCardSpotlight } from "./components/Ambient";
 
 const App = () => {
+  useCardSpotlight();
   return (
-    <BrowserRouter>
-      <div className='relative z-0 bg-primary'>
-        <div className='bg-hero-pattern bg-cover bg-no-repeat bg-center'>
-          <Navbar />
-          <Hero />
-        </div>
+    <MotionConfig reducedMotion='user'>
+      <StarBackground />
+      <a
+        href='#main'
+        className='sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-white'
+      >
+        Skip to content
+      </a>
+      <Navbar />
+      <main id='main'>
+        <Hero />
         <About />
-        <Education />
-        <Tech />
         <Works />
-        {/* <Experience /> */}
-        {/* <Feedbacks /> */}
-        <div className='relative z-0'>
-          <Contact />
-          <StarsCanvas />
-        </div>
-        <Footer />
-      </div>
-      
-    </BrowserRouter>
+        <Experience />
+        <Tech />
+        <Achievements />
+        <Education />
+        <Contact />
+      </main>
+      <Footer />
+    </MotionConfig>
   );
-}
+};
 
 export default App;

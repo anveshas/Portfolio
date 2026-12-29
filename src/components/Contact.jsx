@@ -1,310 +1,163 @@
-// import React, { useRef, useState } from "react";
-// import { motion } from "framer-motion";
-// import emailjs from "@emailjs/browser";
-
-// import { styles } from "../styles";
-// import { EarthCanvas } from "./canvas";
-// import { SectionWrapper } from "../hoc";
-// import { slideIn } from "../utils/motion";
-
-// const Contact = () => {
-//   const formRef = useRef();
-//   const [form, setForm] = useState({
-//     name: "",
-//     email: "",
-//     message: "",
-//   });
-
-//   const [loading, setLoading] = useState(false);
-
-//   const handleChange = (e) => {
-//     const { target } = e;
-//     const { name, value } = target;
-
-//     setForm({
-//       ...form,
-//       [name]: value,
-//     });
-//   };
-
-//   const handleSubmit = (e) => {
-//     e.preventDefault();
-//     setLoading(true);
-
-//     emailjs
-//       .send(
-//         import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-//         import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-//         {
-//           from_name: form.name,
-//           to_name: "Anvesha Srivastava",
-//           from_email: form.email,
-//           to_email: "sanvesha28@gmail.com",
-//           message: form.message,
-//         },
-//         import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
-//       )
-//       .then(
-//         () => {
-//           setLoading(false);
-//           alert("Thank you. I will get back to you as soon as possible.");
-
-//           setForm({
-//             name: "",
-//             email: "",
-//             message: "",
-//           });
-//         },
-//         (error) => {
-//           setLoading(false);
-//           console.error(error);
-
-//           alert("Ahh, something went wrong. Please try again.");
-//         }
-//       );
-//   };
-
-//   return (
-//     <div
-//       className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
-//     >
-//       <motion.div
-//         variants={slideIn("left", "tween", 0.2, 1)}
-//         className='flex-[0.75] bg-black-100 p-8 rounded-2xl'
-//       >
-//         <p className={styles.sectionSubText}>Get in touch</p>
-//         <h3 className={styles.sectionHeadText}>Contact.</h3>
-
-//         <form
-//           ref={formRef}
-//           onSubmit={handleSubmit}
-//           className='mt-12 flex flex-col gap-8'
-//         >
-//           <label className='flex flex-col'>
-//             <span className='text-white font-medium mb-4'>Your Name</span>
-//             <input
-//               type='text'
-//               name='name'
-//               value={form.name}
-//               onChange={handleChange}
-//               placeholder="Your good name"
-//               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-//             />
-//           </label>
-//           <label className='flex flex-col'>
-//             <span className='text-white font-medium mb-4'>Your email</span>
-//             <input
-//               type='email'
-//               name='email'
-//               value={form.email}
-//               onChange={handleChange}
-//               placeholder="Your email address"
-//               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-//             />
-//           </label>
-//           <label className='flex flex-col'>
-//             <span className='text-white font-medium mb-4'>Your Message</span>
-//             <textarea
-//               rows={7}
-//               name='message'
-//               value={form.message}
-//               onChange={handleChange}
-//               placeholder='Your Message'
-//               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-//             />
-//           </label>
-
-//           <button
-//             type='submit'
-//             className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary'
-//           >
-//             {loading ? "Sending..." : "Send"}
-//           </button>
-//         </form>
-//       </motion.div>
-
-//       <motion.div
-//         variants={slideIn("right", "tween", 0.2, 1)}
-//         className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
-//       >
-//         <EarthCanvas />
-//       </motion.div>
-//     </div>
-//   );
-// };
-
-// export default SectionWrapper(Contact, "contact");
-
-import React, { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
+import { HiOutlineMail, HiOutlinePhone, HiOutlineGlobeAlt, HiChevronDown } from "react-icons/hi";
+import { Section } from "../hoc";
+import Reveal from "./Reveal";
+import { Globe } from "./Ambient";
+import { profile, socials } from "../constants";
 
-import { styles } from "../styles";
-import { EarthCanvas } from "./canvas";
-import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
-import { FaLinkedin, FaGithub, FaTwitter, FaEnvelope } from "react-icons/fa";
+const SERVICE_ID = import.meta.env.VITE_APP_EMAILJS_SERVICE_ID;
+const TEMPLATE_ID = import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID;
+const PUBLIC_KEY = import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY;
+const emailjsConfigured = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY);
 
-const Contact = () => {
-  const formRef = useRef();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+const socialLinks = [
+  { label: "LinkedIn", href: socials.linkedin, Icon: FaLinkedin },
+  { label: "GitHub", href: socials.github, Icon: FaGithub },
+  { label: "LeetCode", href: socials.leetcode, Icon: SiLeetcode },
+  { label: "Portfolio", href: profile.website, Icon: HiOutlineGlobeAlt },
+];
 
-  const [loading, setLoading] = useState(false);
+const inputClass =
+  "w-full rounded-lg border border-line bg-primary/70 px-4 py-3 text-[15px] text-white placeholder:text-muted transition-colors focus:border-accent-soft/70 focus:outline-none";
 
-  const handleChange = (e) => {
-    const { target } = e;
-    const { name, value } = target;
+const ContactForm = () => {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState({ state: "idle", message: "" });
 
-    setForm({
-      ...form,
-      [name]: value,
-    });
-  };
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
 
-    emailjs
-      .send(
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          to_name: "Anvesha Srivastava",
-          from_email: form.email,
-          to_email: "sanvesha28@gmail.com",
-          message: form.message,
-        },
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
-      )
-      .then(
-        () => {
-          setLoading(false);
-          alert("Thank you. I will get back to you as soon as possible.");
+    // Without EmailJS credentials, fall back to the visitor's mail app.
+    if (!emailjsConfigured) {
+      const subject = encodeURIComponent(`Portfolio enquiry from ${form.name}`);
+      const body = encodeURIComponent(`${form.message}\n\n${form.name} <${form.email}>`);
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      setStatus({ state: "success", message: "Your email app should open with the message ready to send." });
+      return;
+    }
 
-          setForm({
-            name: "",
-            email: "",
-            message: "",
-          });
-        },
-        (error) => {
-          setLoading(false);
-          console.error(error);
-
-          alert("Ahh, something went wrong. Please try again.");
-        }
+    setStatus({ state: "sending", message: "" });
+    try {
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        { from_name: form.name, to_name: profile.name, from_email: form.email, to_email: profile.email, message: form.message },
+        PUBLIC_KEY,
       );
+      setForm({ name: "", email: "", message: "" });
+      setStatus({ state: "success", message: "Thank you. I'll get back to you soon." });
+    } catch (error) {
+      console.error(error);
+      setStatus({ state: "error", message: `Couldn't send your message. Please email ${profile.email}.` });
+    }
   };
 
   return (
-    <div
-      className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
-    >
-      <motion.div
-        variants={slideIn("left", "tween", 0.2, 1)}
-        className='flex-[0.75] bg-black-100 p-8 rounded-2xl'
-      >
-        {/* <p className={styles.sectionSubText}>Get in touch</p> */}
-        <h3 className={styles.sectionHeadText}>Contact.</h3>
-        <p className={styles.sectionSubText}>
-          <div className='flex gap-4'>
-            <a href="https://www.linkedin.com/in/anvesha-srivastava-41babb25a/" target="_blank" rel="noopener noreferrer" className='text-white hover:text-blue-500'>
-              <FaLinkedin size={24} />
-            </a>
-            <a href="https://github.com/anveshas" target="_blank" rel="noopener noreferrer" className='text-white hover:text-gray-300'>
-              <FaGithub size={24} />
-            </a>
-            <a href="https://x.com/Anvesha91091051/" target="_blank" rel="noopener noreferrer" className='text-white hover:text-blue-400'>
-              <FaTwitter size={24} />
-            </a>
-            <a href="mailto:sanvesha28@gmail.com" className='text-white hover:text-red-500'>
-              <FaEnvelope size={24} />
-            </a>
-          </div>
-        </p>
-
-        {/* <p className={styles.sectionSubText}>Feel free to message me if you have any potential opportunities or collaborations.</p> */}
-        <p className={`${styles.sectionSubText} mt-4`} style={{ fontSize: '18px', fontStyle: 'italic', color: '#6b7280', textTransform: 'none' }}>
-          Feel free to message me if you have any potential opportunities or collaborations.
-        </p>
-        {/* <p className={styles.sectionSubText}>
-          <div className='flex gap-4'>
-            <a href="https://www.linkedin.com/in/anvesha-srivastava-41babb25a/" target="_blank" rel="noopener noreferrer" className='text-white hover:text-blue-500'>
-              <FaLinkedin size={24} />
-            </a>
-            <a href="https://github.com/anveshas" target="_blank" rel="noopener noreferrer" className='text-white hover:text-gray-300'>
-              <FaGithub size={24} />
-            </a>
-            <a href="https://x.com/Anvesha91091051/" target="_blank" rel="noopener noreferrer" className='text-white hover:text-blue-400'>
-              <FaTwitter size={24} />
-            </a>
-            <a href="mailto:sanvesha28@gmail.com" className='text-white hover:text-red-500'>
-              <FaEnvelope size={24} />
-            </a>
-          </div>
-        </p> */}
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className='mt-12 flex flex-col gap-8'
+    <form onSubmit={handleSubmit} className='grid gap-4 pt-5' aria-describedby='contact-status'>
+      <div className='grid gap-4 sm:grid-cols-2'>
+        <label className='grid gap-2'>
+          <span className='text-[14px] font-medium text-white-100'>Name</span>
+          <input
+            required
+            type='text'
+            name='name'
+            autoComplete='name'
+            value={form.name}
+            onChange={handleChange}
+            className={inputClass}
+          />
+        </label>
+        <label className='grid gap-2'>
+          <span className='text-[14px] font-medium text-white-100'>Email</span>
+          <input
+            required
+            type='email'
+            name='email'
+            autoComplete='email'
+            value={form.email}
+            onChange={handleChange}
+            className={inputClass}
+          />
+        </label>
+      </div>
+      <label className='grid gap-2'>
+        <span className='text-[14px] font-medium text-white-100'>Message</span>
+        <textarea
+          required
+          rows={4}
+          name='message'
+          value={form.message}
+          onChange={handleChange}
+          className={`${inputClass} resize-y`}
+        />
+      </label>
+      <div className='flex flex-wrap items-center gap-4'>
+        <button type='submit' className='btn-primary disabled:opacity-60' disabled={status.state === "sending"}>
+          {status.state === "sending" ? "Sending…" : "Send message"}
+        </button>
+        <p
+          id='contact-status'
+          role='status'
+          aria-live='polite'
+          className={`text-[14px] ${status.state === "error" ? "text-rose-300" : "text-emerald-300"}`}
         >
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Name</span>
-            <input
-              type='text'
-              name='name'
-              value={form.name}
-              onChange={handleChange}
-              placeholder="Your good name"
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-            />
-          </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your email</span>
-            <input
-              type='email'
-              name='email'
-              value={form.email}
-              onChange={handleChange}
-              placeholder="Your email address"
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-            />
-          </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Message</span>
-            <textarea
-              rows={7}
-              name='message'
-              value={form.message}
-              onChange={handleChange}
-              placeholder='Your Message'
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-            />
-          </label>
-
-          <button
-            type='submit'
-            className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary'
-          >
-            {loading ? "Sending..." : "Send"}
-          </button>
-        </form>
-      </motion.div>
-
-      <motion.div
-        variants={slideIn("right", "tween", 0.2, 1)}
-        className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
-      >
-        <EarthCanvas />
-      </motion.div>
-    </div>
+          {status.message}
+        </p>
+      </div>
+    </form>
   );
 };
 
-export default SectionWrapper(Contact, "contact");
+const Contact = () => (
+  <Section id='contact' eyebrow='Contact' title="Let's talk">
+    <div className='grid items-center gap-6 lg:grid-cols-[1.4fr_1fr]'>
+      <Reveal className='card p-6 sm:p-8'>
+        <div className='flex flex-col gap-6 md:flex-row md:items-center md:justify-between lg:flex-col lg:items-start'>
+          <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6'>
+            <a href={`mailto:${profile.email}`} className='btn-primary w-fit'>
+              <HiOutlineMail aria-hidden='true' /> {profile.email}
+            </a>
+            <a
+              href={`tel:${profile.phone.replace(/-/g, "")}`}
+              className='inline-flex items-center gap-2 text-[15px] text-secondary transition-colors hover:text-white'
+            >
+              <HiOutlinePhone aria-hidden='true' /> {profile.phone}
+            </a>
+          </div>
+          <ul className='-ml-2 flex flex-wrap items-center gap-1 md:ml-0 lg:-ml-2' aria-label='Profiles'>
+            {socialLinks.map(({ label, href, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  aria-label={label}
+                  title={label}
+                  className='grid h-10 w-10 place-items-center rounded-lg text-secondary transition-colors hover:bg-white/[0.05] hover:text-white'
+                >
+                  <Icon size={19} aria-hidden='true' />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <details className='group mt-6 border-t border-line pt-5'>
+          <summary className='flex w-fit cursor-pointer list-none items-center gap-2 text-[15px] font-medium text-white-100 transition-colors hover:text-white [&::-webkit-details-marker]:hidden'>
+            Or send a message here
+            <HiChevronDown aria-hidden='true' className='transition-transform group-open:rotate-180' />
+          </summary>
+          <ContactForm />
+        </details>
+      </Reveal>
+      <Globe className='hidden h-[340px] cursor-grab active:cursor-grabbing lg:block' />
+    </div>
+  </Section>
+);
+
+export default Contact;

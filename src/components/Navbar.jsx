@@ -1,102 +1,108 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-
+import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
 import { styles } from "../styles";
-import { navLinks } from "../constants";
-import { logo, menu, close } from "../assets";
-// import {} from "../assets";
+import { navLinks, profile } from "../constants";
 
 const Navbar = () => {
   const [active, setActive] = useState("");
-  const [toggle, setToggle] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      if (scrollTop > 100) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Highlight the section currently in view.
+  useEffect(() => {
+    const sections = ["top", ...navLinks.map((l) => l.id)].map((id) => document.getElementById(id)).filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const linkClass = (id) =>
+    `transition-colors duration-200 ${active === id ? "text-white" : "text-secondary hover:text-white"}`;
+
   return (
-    <nav
-      className={`${
-        styles.paddingX
-      } w-full flex items-center py-5 fixed top-0 z-20 ${
-        scrolled ? "bg-primary" : "bg-transparent"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        open ? "border-b border-line bg-primary" : scrolled ? "border-b border-line bg-primary/85 backdrop-blur-md" : "border-b border-transparent"
       }`}
     >
-      <div className='w-full flex justify-between items-center max-w-7xl mx-auto'>
-        <Link
-          to='/'
-          className='flex items-center gap-2'
-          onClick={() => {
-            setActive("");
-            window.scrollTo(0, 0);
-          }}
-        >
-          <img src={logo} alt='logo' className='w-9 h-9 object-contain' />
-          <p className='text-white text-[18px] font-bold cursor-pointer flex '>
-            Anvesha &nbsp;
-            <span className='sm:block hidden'> | Web Developer</span>
-          </p>
-        </Link>
+      <nav aria-label='Primary' className={`${styles.container} flex h-16 items-center justify-between`}>
+        <a href='#top' className='flex items-center gap-3' onClick={() => setOpen(false)}>
+          <span
+            aria-hidden='true'
+            className='grid h-8 w-8 place-items-center rounded-lg border border-accent/50 bg-accent/10 font-mono text-[13px] font-medium text-accent-soft'
+          >
+            AS
+          </span>
+          <span className='text-[15px] font-semibold text-white'>{profile.name}</span>
+        </a>
 
-        <ul className='list-none hidden sm:flex flex-row gap-10'>
+        <ul className='hidden items-center gap-7 text-[14px] font-medium md:flex'>
           {navLinks.map((nav) => (
-            <li
-              key={nav.id}
-              className={`${
-                active === nav.title ? "text-white" : "text-secondary"
-              } hover:text-white text-[18px] font-medium cursor-pointer`}
-              onClick={() => setActive(nav.title)}
-            >
-              <a href={`#${nav.id}`}>{nav.title}</a>
+            <li key={nav.id}>
+              <a href={`#${nav.id}`} className={linkClass(nav.id)} aria-current={active === nav.id ? "true" : undefined}>
+                {nav.title}
+              </a>
             </li>
           ))}
+          <li>
+            <a href={profile.resume} target='_blank' rel='noopener noreferrer' className='btn-ghost !px-4 !py-1.5 text-[14px]'>
+              Résumé
+            </a>
+          </li>
         </ul>
 
-        <div className='sm:hidden flex flex-1 justify-end items-center'>
-          <img
-            src={toggle ? close : menu}
-            alt='menu'
-            className='w-[28px] h-[28px] object-contain'
-            onClick={() => setToggle(!toggle)}
-          />
+        <button
+          type='button'
+          className='-mr-2 grid h-10 w-10 place-items-center rounded-lg text-white md:hidden'
+          aria-expanded={open}
+          aria-controls='mobile-menu'
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <HiX size={22} /> : <HiOutlineMenuAlt3 size={22} />}
+        </button>
+      </nav>
 
-          <div
-            className={`${
-              !toggle ? "hidden" : "flex"
-            } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
-          >
-            <ul className='list-none flex justify-end items-start flex-1 flex-col gap-4'>
-              {navLinks.map((nav) => (
-                <li
-                  key={nav.id}
-                  className={`font-poppins font-medium cursor-pointer text-[16px] ${
-                    active === nav.title ? "text-white" : "text-secondary"
-                  }`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                    setActive(nav.title);
-                  }}
-                >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
+      {open && (
+        <div id='mobile-menu' className='border-t border-line md:hidden'>
+          <ul className={`${styles.container} flex flex-col gap-1 py-4 text-[16px] font-medium`}>
+            {navLinks.map((nav) => (
+              <li key={nav.id}>
+                <a href={`#${nav.id}`} className={`block rounded-md py-2.5 ${linkClass(nav.id)}`} onClick={() => setOpen(false)}>
+                  {nav.title}
+                </a>
+              </li>
+            ))}
+            <li className='pt-2'>
+              <a href={profile.resume} target='_blank' rel='noopener noreferrer' className='btn-ghost w-full'>
+                Résumé
+              </a>
+            </li>
+          </ul>
         </div>
-      </div>
-    </nav>
+      )}
+    </header>
   );
 };
 

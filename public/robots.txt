@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anveshas.vercel.app/sitemap.xml
